@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZenPixel | Websites, Ads & Automation for Growing Businesses</title>
+  <meta name="description" content="ZenPixel builds premium websites, lead-generation funnels, advertising creatives, WhatsApp automation, e-commerce stores and mobile apps for growing businesses." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #090b0f;
+      color: #f7f4ee;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    :root {
+      --bg: #090b0f;
+      --ink: #f7f4ee;
+      --muted: #a9adb8;
+      --line: rgba(255,255,255,.13);
+      --panel: #11151d;
+      --panel-2: #171b24;
+      --cyan: #19d6c2;
+      --coral: #ff795f;
+      --gold: #e7bd6f;
+      --green: #85d57a;
+      --shadow: 0 24px 70px rgba(0,0,0,.35);
+      --radius: 8px;
+    }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+      background: rgba(9,11,15,.82);
+      backdrop-filter: blur(18px);
+    }
+    .nav-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 20px;
+    }
+    .mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(25,214,194,.55);
+      background: #0d2627;
+      color: var(--cyan);
+      border-radius: var(--radius);
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+    .brand span:last-child { color: var(--cyan); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--cyan); color: #041010; }
+    .btn-secondary { border-color: var(--line); color: var(--ink); background: rgba(255,255,255,.04); }
+    .btn-coral { background: var(--coral); color: #170704; }
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      align-items: end;
+      padding: 122px 0 42px;
+      position: relative;
+      overflow: hidden;
+      background-image:
+        linear-gradient(90deg, rgba(9,11,15,.98) 0%, rgba(9,11,15,.83) 34%, rgba(9,11,15,.23) 72%, rgba(9,11,15,.78) 100%),
+        url("assets/zenpixel-hero.png");
+      background-size: cover;
+      background-position: center right;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 170px;
+      background: linear-gradient(180deg, transparent, var(--bg));
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 740px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid rgba(25,214,194,.32);
+      border-radius: 999px;
+      background: rgba(25,214,194,.08);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 999px;
+      box-shadow: 0 0 18px rgba(133,213,122,.8);
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin: 24px 0 22px;
+      font-size: clamp(46px, 7vw, 88px);
+      line-height: .96;
+      letter-spacing: 0;
+      font-weight: 950;
+    }
+    .hero p {
+      max-width: 620px;
+      margin-bottom: 30px;
+      color: #d6d9e1;
+      font-size: clamp(17px, 2vw, 21px);
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 54px; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 1px;
+      max-width: 820px;
+      border: 1px solid var(--line);
+      background: var(--line);
+      box-shadow: var(--shadow);
+    }
+    .metric {
+      min-height: 98px;
+      padding: 20px;
+      background: rgba(17,21,29,.86);
+    }
+    .metric strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    section { padding: 94px 0; }
+    .section-head {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 56px;
+      align-items: end;
+      margin-bottom: 42px;
+    }
+    .kicker {
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+    h2 {
+      font-size: clamp(31px, 4vw, 54px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      margin-bottom: 0;
+    }
+    .lead { color: var(--muted); font-size: 18px; margin-bottom: 0; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      padding: 25px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.18);
+    }
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .card p, .card li { color: var(--muted); font-size: 15px; }
+    .icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      background: rgba(25,214,194,.1);
+      border: 1px solid rgba(25,214,194,.25);
+      color: var(--cyan);
+      font-weight: 900;
+    }
+    .price {
+      display: inline-flex;
+      margin-top: 7px;
+      color: var(--gold);
+      font-size: 22px;
+      font-weight: 900;
+    }
+    .list {
+      padding: 0;
+      margin: 18px 0 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+    .list li {
+      position: relative;
+      padding-left: 18px;
+    }
+    .list li::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+    .band {
+      background: #f4f0e8;
+      color: #13151a;
+    }
+    .band .kicker { color: #0b8077; }
+    .band .lead, .band .card p, .band .card li { color: #525864; }
+    .band .card {
+      background: #fffaf2;
+      border-color: rgba(0,0,0,.09);
+      box-shadow: 0 18px 50px rgba(31,25,18,.08);
+    }
+    .offer {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+    .offer-main {
+      min-height: 430px;
+      padding: 38px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(25,214,194,.12), transparent 40%),
+        linear-gradient(180deg, #151a23, #0d1016);
+      box-shadow: var(--shadow);
+    }
+    .offer-main h2 { margin-bottom: 18px; }
+    .offer-main p { color: #d6d9e1; max-width: 590px; font-size: 18px; }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .mini {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+    }
+    .mini strong { display: block; margin-bottom: 5px; }
+    .mini span { color: var(--muted); font-size: 14px; }
+    .stack { display: grid; gap: 18px; }
+    .case {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .case-thumb {
+      height: 94px;
+      border-radius: var(--radius);
+      display: grid;
+      place-items: center;
+      color: #07100f;
+      font-size: 13px;
+      font-weight: 950;
+      background: linear-gradient(135deg, var(--cyan), var(--gold));
+    }
+    .case a {
+      color: var(--cyan);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .process {
+      counter-reset: step;
+    }
+    .step {
+      counter-increment: step;
+      position: relative;
+      padding-top: 62px;
+    }
+    .step::before {
+      content: "0" counter(step);
+      position: absolute;
+      top: 22px;
+      left: 24px;
+      color: var(--cyan);
+      font-weight: 950;
+      font-size: 14px;
+    }
+    .quote {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 40px;
+      align-items: center;
+      padding: 46px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #161b24, #10131a);
+      box-shadow: var(--shadow);
+    }
+    .founder {
+      padding: 26px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--line);
+    }
+    .avatar {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--coral));
+      color: #09100f;
+      font-size: 30px;
+      font-weight: 950;
+      margin-bottom: 18px;
+    }
+    .quote blockquote {
+      margin: 0;
+      font-size: clamp(25px, 3.4vw, 45px);
+      line-height: 1.1;
+      font-weight: 900;
+    }
+    .contact {
+      background:
+        linear-gradient(90deg, rgba(9,11,15,.92), rgba(9,11,15,.76)),
+        url("assets/zenpixel-hero.png");
+      background-size: cover;
+      background-position: center;
+    }
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .contact-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(17,21,29,.88);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .contact-links {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .contact-link {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 16px;
+      text-decoration: none;
+      background: rgba(255,255,255,.04);
+      color: var(--ink);
+      font-weight: 800;
+    }
+    form { display: grid; gap: 14px; }
+    label { display: grid; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 800; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #0d1118;
+      color: var(--ink);
+      padding: 12px 14px;
+      font: inherit;
+      outline: none;
+    }
+    textarea { min-height: 108px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+    .footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .hero { min-height: auto; padding-top: 118px; background-position: 62% center; }
+      .section-head, .offer, .quote, .contact-box { grid-template-columns: 1fr; }
+      .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 28px, 1160px); }
+      .nav-inner { height: 64px; }
+      .btn { width: 100%; }
+      .hero-actions { width: 100%; }
+      .metrics, .grid-3, .grid-4, .mini-grid { grid-template-columns: 1fr; }
+      .case { grid-template-columns: 1fr; }
+      section { padding: 68px 0; }
+      .contact-panel, .offer-main, .quote { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="ZenPixel home">
+        <span class="mark">ZP</span>
+        <strong>Zen<span>Pixel</span></strong>
+      </a>
+      <div class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="btn btn-primary" href="#contact">Book a Free Call</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="wrap hero-content">
+        <div class="eyebrow">Premium digital partner for growing brands</div>
+        <h1>Websites and ads that turn attention into enquiries.</h1>
+        <p>ZenPixel helps local businesses and startups look premium online, capture more leads, follow up faster, and sell with confidence.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Start Your Project</a>
+          <a class="btn btn-secondary" href="#services">View Services</a>
+        </div>
+        <div class="metrics" aria-label="ZenPixel highlights">
+          <div class="metric"><strong>7-14</strong><span>day launch options</span></div>
+          <div class="metric"><strong>Rs. 6K+</strong><span>starter website plans</span></div>
+          <div class="metric"><strong>24/7</strong><span>lead capture systems</span></div>
+          <div class="metric"><strong>1:1</strong><span>direct founder support</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">What ZenPixel Does</div>
+            <h2>Digital systems made for sales, trust and speed.</h2>
+          </div>
+          <p class="lead">A good portfolio should not only look beautiful. It should help customers understand why they should contact you now. These are the offers ZenPixel can sell clearly.</p>
+        </div>
+        <div class="grid-4 reveal">
+          <article class="card">
+            <div class="icon">01</div>
+            <h3>Business Website</h3>
+            <p>Premium responsive websites for hotels, clinics, restaurants, shops, agencies and service brands.</p>
+            <strong class="price">Rs. 6,000+</strong>
+            <ul class="list">
+              <li>Mobile-first layout</li>
+              <li>Contact and WhatsApp CTA</li>
+              <li>SEO-ready pages</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon">02</div>
+            <h3>Lead Generation</h3>
+            <p>Landing pages and ad creatives built to convert visitors into WhatsApp, phone and email enquiries.</p>
+            <strong class="price">Rs. 8,000+</strong>
+            <ul class="list">
+              <li>Offer positioning</li>
+              <li>Lead form setup</li>
+              <li>Conversion copywriting</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon">03</div>
+            <h3>WhatsApp Automation</h3>
+            <p>Automated replies, booking flows and lead capture so customers get fast answers even after hours.</p>
+            <strong class="price">Rs. 6,000+</strong>
+            <ul class="list">
+              <li>Auto replies</li>
+              <li>Google Sheets capture</li>
+              <li>Follow-up messages</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon">04</div>
+            <h3>Store or App</h3>
+            <p>E-commerce stores and Android app experiences for businesses ready to sell or operate online.</p>
+            <strong class="price">Rs. 10,000+</strong>
+            <ul class="list">
+              <li>Product catalog</li>
+              <li>Payment integration</li>
+              <li>Admin support</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap offer">
+        <div class="offer-main reveal">
+          <div class="kicker">Lead Generation Offer</div>
+          <h2>For a business owner, ZenPixel is not selling code. ZenPixel is selling more customer enquiries.</h2>
+          <p>When you contact customers, speak about the result: a better first impression, clear service pages, WhatsApp enquiry flow, faster follow-up and ad-ready landing pages.</p>
+          <div class="mini-grid">
+            <div class="mini"><strong>Trust</strong><span>A premium site makes the business look serious before the first call.</span></div>
+            <div class="mini"><strong>Leads</strong><span>Every page pushes visitors toward WhatsApp, phone or form enquiry.</span></div>
+            <div class="mini"><strong>Speed</strong><span>Fast launch plans help small businesses move online quickly.</span></div>
+            <div class="mini"><strong>Support</strong><span>Direct communication with the person building the project.</span></div>
+          </div>
+        </div>
+        <div class="stack reveal">
+          <article class="card">
+            <h3>Best customer targets</h3>
+            <ul class="list">
+              <li>Hotels, resorts and homestays</li>
+              <li>Restaurants, cafes and bakeries</li>
+              <li>Clinics, dental studios and salons</li>
+              <li>Gyms, tutors, institutes and consultants</li>
+              <li>Local shops that want online orders</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>What to promise</h3>
+            <p>"I can build you a clean website that explains your service, shows your photos, connects WhatsApp, captures leads and helps customers trust you before they visit."</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">Selected Work</div>
+            <h2>Real builds, real proof, ready for client conversations.</h2>
+          </div>
+          <p class="lead">Use this section as proof that ZenPixel can ship working products, not only design mockups.</p>
+        </div>
+        <div class="grid-3 reveal">
+          <article class="card case">
+            <div class="case-thumb">AI</div>
+            <div>
+              <h3>MentorAI</h3>
+              <p>AI-powered developer mentoring platform for project ideas, skills validation and resume guidance.</p>
+              <a href="https://project-mentor02.vercel.app" target="_blank" rel="noreferrer">View live project</a>
+            </div>
+          </article>
+          <article class="card case">
+            <div class="case-thumb">CITY</div>
+            <div>
+              <h3>UrbanEye</h3>
+              <p>Mobile app concept for city intelligence and local awareness, currently in active development.</p>
+              <a href="#contact">Discuss app builds</a>
+            </div>
+          </article>
+          <article class="card case">
+            <div class="case-thumb">NEXT</div>
+            <div>
+              <h3>Your Client Project</h3>
+              <p>Websites, landing pages, automation and stores designed around the client business goal.</p>
+              <a href="#contact">Start a project</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="band">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">Process</div>
+            <h2>Simple steps that make clients feel safe.</h2>
+          </div>
+          <p class="lead">Customers buy when the path is clear. This process removes confusion and makes your service easier to say yes to.</p>
+        </div>
+        <div class="grid-4 process reveal">
+          <article class="card step">
+            <h3>Discover</h3>
+            <p>We understand the business, target customer, service area, current problem and main offer.</p>
+          </article>
+          <article class="card step">
+            <h3>Plan</h3>
+            <p>We define pages, copy, photos, enquiry flow and what action the visitor should take.</p>
+          </article>
+          <article class="card step">
+            <h3>Build</h3>
+            <p>We design, develop and connect forms, WhatsApp, maps, analytics or payment tools.</p>
+          </article>
+          <article class="card step">
+            <h3>Launch</h3>
+            <p>We deploy the site, test mobile experience and support the client after handover.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap quote reveal">
+        <div class="founder">
+          <div class="avatar">O</div>
+          <h3>M. Osho</h3>
+          <p>Founder and developer at ZenPixel, building websites, automation and software products from Puducherry, India.</p>
+          <ul class="list">
+            <li>React, Node.js, Python</li>
+            <li>AI tools and automation</li>
+            <li>Fast deployment support</li>
+          </ul>
+        </div>
+        <blockquote>
+          "Your customer should understand your business in 10 seconds and know exactly how to contact you. That is what we build."
+        </blockquote>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap contact-box">
+        <div class="contact-panel reveal">
+          <div class="kicker">Contact ZenPixel</div>
+          <h2>Ready to get more enquiries from your online presence?</h2>
+          <p class="lead">Send a message with your business name, service, location and goal. We will reply with the best package and next steps.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:zenpixel03@gmail.com?subject=Project%20Enquiry%20for%20ZenPixel">Email <span>zenpixel03@gmail.com</span></a>
+            <a class="contact-link" href="https://wa.me/918778215728" target="_blank" rel="noreferrer">WhatsApp <span>+91 87782 15728</span></a>
+            <a class="contact-link" href="https://project-mentor02.vercel.app" target="_blank" rel="noreferrer">Live Project <span>MentorAI</span></a>
+          </div>
+        </div>
+        <div class="contact-panel reveal">
+          <h3>Quick Project Enquiry</h3>
+          <form id="leadForm">
+            <label>Name
+              <input name="name" placeholder="Your name" required />
+            </label>
+            <label>Business
+              <input name="business" placeholder="Business name and location" />
+            </label>
+            <label>Service
+              <select name="service">
+                <option>Business Website</option>
+                <option>Lead Generation Landing Page</option>
+                <option>WhatsApp Automation</option>
+                <option>E-commerce Store</option>
+                <option>Mobile App</option>
+              </select>
+            </label>
+            <label>Message
+              <textarea name="message" placeholder="Tell us what you want to improve."></textarea>
+            </label>
+            <button class="btn btn-coral" type="submit">Send Enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><span class="mark">ZP</span><strong>Zen<span>Pixel</span></strong></a>
+      <span>Premium websites, ads and automation for growing businesses.</span>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach((el) => observer.observe(el));
+
+    document.getElementById("leadForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const data = new FormData(form);
+      const subject = encodeURIComponent("New ZenPixel project enquiry");
+      const body = encodeURIComponent(
+        `Name: ${data.get("name")}\nBusiness: ${data.get("business")}\nService: ${data.get("service")}\nMessage: ${data.get("message")}`
+      );
+      window.location.href = `mailto:zenpixel03@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
